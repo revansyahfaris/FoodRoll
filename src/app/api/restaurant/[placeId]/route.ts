@@ -3,10 +3,10 @@ import { getPlaceDetails } from "@/lib/places";
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: { placeId: string } }
+  { params }: { params: Promise<{ placeId: string }> }
 ) {
   try {
-    const { placeId } = params;
+    const { placeId } = await params;
     
     if (!placeId) {
       return NextResponse.json(

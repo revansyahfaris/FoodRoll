@@ -8,7 +8,7 @@ const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY!);
  * Mengembalikan array kosong jika tidak ada harga terdeteksi.
  */
 export async function extractMenuPrices(photoUrl: string): Promise<MenuItem[]> {
-  const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+  const model = genAI.getGenerativeModel({ model: "gemini-3.5-flash" });
 
 
   const prompt = `
